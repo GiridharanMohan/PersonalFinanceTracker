@@ -113,4 +113,8 @@ public class TransactionService {
                 transactionMapper.mapTransactionToTransactionResponseDto(transaction));
         return responseEntities;
     }
+
+    public List<Transaction> allTransaction(){
+        return transactionRepository.findAll();
+    }
 }
