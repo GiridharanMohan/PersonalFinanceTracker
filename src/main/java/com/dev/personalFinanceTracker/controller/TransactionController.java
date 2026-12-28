@@ -1,6 +1,5 @@
 package com.dev.personalFinanceTracker.controller;
 
-import com.dev.personalFinanceTracker.model.Transaction;
 import com.dev.personalFinanceTracker.model.dto.ResponseDto;
 import com.dev.personalFinanceTracker.model.dto.TransactionRequestDto;
 import com.dev.personalFinanceTracker.model.dto.TransactionResponseDto;
@@ -37,7 +36,7 @@ public class TransactionController {
     }
 
     @GetMapping(path = "/all")
-    public List<Transaction> all(){
+    public List<TransactionResponseDto> all(){
         return transactionService.allTransaction();
     }
 

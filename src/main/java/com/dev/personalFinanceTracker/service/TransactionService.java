@@ -38,7 +38,7 @@ public class TransactionService {
     @Autowired
     private TransactionRepository transactionRepository;
 
-    private TransactionMapper transactionMapper = Mappers.getMapper(TransactionMapper.class);
+    private final TransactionMapper transactionMapper = Mappers.getMapper(TransactionMapper.class);
 
     public ResponseDto<String> createTransaction(TransactionRequestDto transactionRequestDto) {
         User user = util.getCurrentUser();
@@ -63,9 +63,7 @@ public class TransactionService {
                                                                     endDate,
                                                                     PageRequest.of(--page, size));
 
-        Page<TransactionResponseDto> response = responseEntities.map(transaction ->
-                transactionMapper.mapTransactionToTransactionResponseDto(transaction));
-        return response;
+        return responseEntities.map(transactionMapper::mapTransactionToTransactionResponseDto);
     }
 
     public ResponseDto<Map<Category, Double>> getFinanceBreakdownByMonth(int month, int year) {
@@ -93,7 +91,7 @@ public class TransactionService {
         Long accountId = transactionRepository.findAccountIdByTransactionId(id)
                 .orElseThrow(() -> new DataNotFoundException(Constant.TRANSACTION_NOT_FOUND));
 
-        if(accountId != account.getId())
+        if(!accountId.equals(account.getId()))
             throw new DataNotFoundException(Constant.TRANSACTION_NOT_FOUND);
 
         transactionRepository.deleteById(id);
@@ -109,12 +107,14 @@ public class TransactionService {
         Page<Transaction> transactions = transactionRepository.findAllTransactionsByAccountId(
                 userAccount.getId(), pageable);
 
-        Page<TransactionResponseDto> responseEntities = transactions.map(transaction ->
-                transactionMapper.mapTransactionToTransactionResponseDto(transaction));
-        return responseEntities;
+        return transactions.map(transactionMapper::mapTransactionToTransactionResponseDto);
     }
 
-    public List<Transaction> allTransaction(){
-        return transactionRepository.findAll();
+    public List<TransactionResponseDto> allTransaction(){
+        User currentUser = util.getCurrentUser();
+        Account account = accountRepository.findByUserId(currentUser.getId())
+                .orElseThrow(() -> new DataNotFoundException(Constant.ACCOUNT_NOT_FOUND));
+
+        return transactionRepository.findAllTransactionsByAccountId(account.getId());
     }
 }
