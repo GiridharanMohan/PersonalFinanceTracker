@@ -1,6 +1,7 @@
 package com.dev.personalFinanceTracker.repository;
 
 import com.dev.personalFinanceTracker.model.Transaction;
+import com.dev.personalFinanceTracker.model.dto.TransactionResponseDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,7 +19,13 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
 
     Page<Transaction> findAllTransactionsByAccountId(Long accountId, Pageable pageable);
 
-    List<Transaction> findAllTransactionsByAccountId(Long accountId);
+    @Query(value =
+            "SELECT t.transaction_id, t.account, " +
+                    "t.transaction_name, t.transaction_type as transactionType, " +
+                    "t.category as transactionCategory, t.amount, t.timestamp " +
+            "FROM transactions t " +
+            "WHERE t.account = :accountId", nativeQuery = true)
+    List<TransactionResponseDto> findAllTransactionsByAccountId(Long accountId);
 
     void deleteAllByAccountId(Long accountId);
 

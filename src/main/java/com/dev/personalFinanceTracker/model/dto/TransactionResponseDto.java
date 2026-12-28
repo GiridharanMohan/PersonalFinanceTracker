@@ -19,4 +19,14 @@ public class TransactionResponseDto {
     private Category category;
     private BigDecimal amount;
     private LocalDateTime timestamp;
+
+    public TransactionResponseDto(Long id, Long accountId, String name, String type, String category, BigDecimal amount, LocalDateTime timestamp) {
+        this.id = id;
+        this.accountId = accountId;
+        this.name = name;
+        this.type = TransactionType.valueOf(type);
+        this.category = Category.valueOf(category);
+        this.amount = amount;
+        this.timestamp = timestamp;
+    }
 }
