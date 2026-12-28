@@ -18,6 +18,7 @@ public enum Category {
     PERSONAL_CARE,
     MAINTENANCE,
     ENTERTAINMENT,
-    SHOPPING
+    SHOPPING,
+    INCOME
 
 }
